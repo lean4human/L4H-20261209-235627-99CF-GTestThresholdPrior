@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235627-99CF-GTestThresholdPrior",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every subgroup $G\\le S_n$ and every partition $\\mu$ allowed in the unequal case, let $W_\\mu$ be the set of length-$n$ words with $\\mu_i$ occurrences of letter $i$. Write $M=|W_\\mu|=n!/\\prod_i\\mu_i!$ and let $O$ be the number of orbits of $G$ on $W_\\mu$ under permutation of positions.\n\nDetermine the prior threshold for comparing the $G$-test with the trivial test that always declares the states unequal. Is the $G$-test's probability of wrongly accepting the unequal input equal to $O/M$, with the threshold given by\n$$\np^*(G,\\mu)=\\frac{O}{M+O}\\,?\n$$\nThe claim is that the trivial test has higher average success probability for $p<p^*(G,\\mu)$, the two tests tie at $p=p^*(G,\\mu)$, and the $G$-test has higher average success probability for $p>p^*(G,\\mu)$.",
+          "title": "The threshold prior of the G-test for quantum state identity",
+          "value": "The threshold identifies the priors at which a subgroup permutation measurement improves the average success probability, using only the size and subgroup orbit count of the promised word type."
+        },
+        "zh": {
+          "statement": "任取子群 $G\\le S_n$ 和不相同情形允许的分拆 $\\mu$。设 $W_\\mu$ 为所有长度为 $n$ 且字母 $i$ 恰好出现 $\\mu_i$ 次的词组成的集合，记 $M=|W_\\mu|=n!/\\prod_i\\mu_i!$，并记 $O$ 为 $G$ 通过置换位置作用于 $W_\\mu$ 的轨道数。\n\n求 $G$ 检验与总是判为「不相同」的平凡检验相比的先验阈值。$G$ 检验将不相同输入误判为相同的概率是否为 $O/M$，且阈值为\n$$\np^*(G,\\mu)=\\frac{O}{M+O}\\,?\n$$\n具体而言，当 $p<p^*(G,\\mu)$ 时，平凡检验的平均成功概率较高。当 $p=p^*(G,\\mu)$ 时，两者持平。当 $p>p^*(G,\\mu)$ 时，$G$ 检验的平均成功概率较高。",
+          "title": "量子态同一性问题中 G 检验的先验阈值",
+          "value": "该阈值只依赖于给定词型的词数和子群轨道数，刻画了子群置换测量能提高平均成功概率的先验范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Harry Buhrman",
+          "Dmitry Grinko",
+          "Philip Verduyn Lunel",
+          "Jordi Weggemans"
+        ],
+        "locator": "arXiv:2405.09626v2, §6 (Discussion and open problems), p. 20, second paragraph, beginning “The G-test we propose” and asking for the threshold prior below which the trivial test outperforms the G-test.",
+        "path": "README.md",
+        "prior_credit": "Buhrman, Grinko, Verduyn Lunel and Weggemans give the full symmetric-group threshold in Theorem 5. For arbitrary subgroups, §4.2 equations (63)–(65) give perfect completeness and a representation-theoretic formula for the false acceptance probability, which implicitly determines the threshold. The cited TrureTuring declaration gives the explicit orbit-count formula and the exact comparison for all priors.",
+        "revision": "00d286cb8aa4f1251aadd48baf6c53b2c5a4a642",
+        "sha256": "eb558d60ce9e01984bdb07f3b6c831f14e9d8a7862f64fab1e638222198bf153"
+      },
+      "state": "preparing",
+      "target_digest": "a4e9bc5a54ef5372fd41e54502a20e43abd0973dbb86a813f4f9c2872517e4b7"
+    }
+  }
 }
