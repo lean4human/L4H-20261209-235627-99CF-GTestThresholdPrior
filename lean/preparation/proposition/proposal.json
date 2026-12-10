@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every subgroup $G\\le S_n$ and every partition $\\mu$ allowed in the unequal case, let $W_\\mu$ be the set of length-$n$ words with $\\mu_i$ occurrences of letter $i$.",
+      "id": "word-type-and-group",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n d : ℕ) (G : Subgroup (Equiv.Perm (Fin n))) (w : GTestThresholdPrior.Word n d)\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (φ : Fin d → ℂ) (p : ℝ),\n    (∃ i j : Fin n, w i ≠ w j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M=|W_\\mu|=n!/\\prod_i\\mu_i!$ and let $O$ be the number of orbits of $G$ on $W_\\mu$ under permutation of positions.",
+      "id": "word-and-orbit-counts",
+      "lean_fragment": "/-- All rearrangements of the reference word, with the subgroup action by position. -/\nabbrev GTestThresholdPrior.WordOrbit {n d : ℕ} (w : GTestThresholdPrior.Word n d) :=\n  ↥(MulAction.orbit (Equiv.Perm (Fin n)) w)\n\nnoncomputable def GTestThresholdPrior.wordCount {n d : ℕ}\n    (w : GTestThresholdPrior.Word n d) : ℕ :=\n  Fintype.card (GTestThresholdPrior.WordOrbit w)\n\nnoncomputable def GTestThresholdPrior.orbitCount {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) (w : GTestThresholdPrior.Word n d) : ℕ :=\n  Fintype.card (MulAction.orbitRel.Quotient G (GTestThresholdPrior.WordOrbit w))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With prior $p\\in[0,1]$, the input in the equal case is $|\\phi\\rangle^{\\otimes n}$ for a unit vector $\\phi$.",
+      "id": "equal-input-and-prior",
+      "lean_fragment": "noncomputable def GTestThresholdPrior.repeatedKet {d : ℕ} (n : ℕ)\n    (φ : Fin d → ℂ) : GTestThresholdPrior.Word n d → ℂ :=\n  fun x => ∏ j : Fin n, φ (x j)\n\nnoncomputable def GTestThresholdPrior.equalState {d : ℕ} (n : ℕ)\n    (φ : Fin d → ℂ) : GTestThresholdPrior.Operator n d :=\n  Matrix.vecMulVec (GTestThresholdPrior.repeatedKet n φ)\n    (star (GTestThresholdPrior.repeatedKet n φ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With prior $1-p$, the input in the unequal case is $U^{\\otimes n}|w\\rangle$ for $w\\in W_\\mu$ and $U\\in U(d)$, averaged over a uniform permutation of the input positions.",
+      "id": "unequal-input",
+      "lean_fragment": "/-- The position average of the unequal input at a fixed common unitary. -/\nnoncomputable def GTestThresholdPrior.unequalState {n d : ℕ}\n    (w : GTestThresholdPrior.Word n d) (U : Matrix.unitaryGroup (Fin d) ℂ) :\n    GTestThresholdPrior.Operator n d :=\n  let T := GTestThresholdPrior.tensorPower n (U : Matrix (Fin d) (Fin d) ℂ)\n  let ket := GTestThresholdPrior.wordKet w\n  Finset.expect Finset.univ (fun π : Equiv.Perm (Fin n) =>\n    GTestThresholdPrior.permutationMatrix (d := d) π *\n      (T * Matrix.vecMulVec ket (star ket) * T.conjTranspose) *\n      GTestThresholdPrior.permutationMatrix (d := d) (π⁻¹))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\psi(\\pi)$ permute the tensor factors so that the new letter at position $j$ is the old letter at $\\pi^{-1}(j)$. The $G$-test reports equality with effect $\\Pi_G=|G|^{-1}\\sum_{\\pi\\in G}\\psi(\\pi)$ and inequality with effect $I-\\Pi_G$.",
+      "id": "position-action-and-effects",
+      "lean_fragment": "/-- The G-test's equal outcome effect, given by equation (62). -/\nnoncomputable def GTestThresholdPrior.equalEffect {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) : GTestThresholdPrior.Operator n d :=\n  Finset.expect Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The false acceptance probability is $\\operatorname{Tr}(\\Pi_G\\widetilde\\rho_{\\ne}^\\mu)$ in the paper's Haar-averaged model. Equivalently, the Lean statement uses the position-averaged state at each fixed $U$ and the equal state at each fixed $\\phi$. The traces giving the two conditional success probabilities are independent of $U$ and $\\phi$.",
+      "id": "haar-correspondence",
+      "lean_fragment": "noncomputable def GTestThresholdPrior.completeness {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) (φ : Fin d → ℂ) : ℝ :=\n  RCLike.re (Matrix.trace (GTestThresholdPrior.equalEffect G * GTestThresholdPrior.equalState n φ))\n\nnoncomputable def GTestThresholdPrior.soundnessError {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) (w : GTestThresholdPrior.Word n d)\n    (U : Matrix.unitaryGroup (Fin d) ℂ) : ℝ :=\n  RCLike.re (Matrix.trace (GTestThresholdPrior.equalEffect G * GTestThresholdPrior.unequalState w U))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If those probabilities are $P_c$ and $P_s$, the average success probability is $pP_c+(1-p)P_s$. The trivial test succeeds with probability $1-p$.",
+      "id": "bayesian-success",
+      "lean_fragment": "noncomputable def GTestThresholdPrior.success {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) (w : GTestThresholdPrior.Word n d)\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (φ : Fin d → ℂ) (p : ℝ) : ℝ :=\n  AffineMap.lineMap (1 - GTestThresholdPrior.soundnessError G w U)\n    (GTestThresholdPrior.completeness G φ) p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the prior threshold for comparing the $G$-test with the trivial test that always declares the states unequal. Is the $G$-test's probability of wrongly accepting the unequal input equal to $O/M$, with the threshold given by\n$$\np^*(G,\\mu)=\\frac{O}{M+O}\\,?\n$$",
+      "id": "threshold-value",
+      "lean_fragment": "noncomputable def GTestThresholdPrior.threshold {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) (w : GTestThresholdPrior.Word n d) : ℝ :=\n  let O : ℝ := GTestThresholdPrior.orbitCount G w\n  O / ((GTestThresholdPrior.wordCount w : ℝ) + O)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The claim is that the trivial test has higher average success probability for $p<p^*(G,\\mu)$, the two tests tie at $p=p^*(G,\\mu)$, and the $G$-test has higher average success probability for $p>p^*(G,\\mu)$.",
+      "id": "strict-comparison-and-tie",
+      "lean_fragment": "    p ∈ Set.Icc (0 : ℝ) 1 →\n    (((GTestThresholdPrior.success G w U φ p > 1 - p) ↔\n        p > GTestThresholdPrior.threshold G w) ∧\n      ((GTestThresholdPrior.success G w U φ p = 1 - p) ↔\n        p = GTestThresholdPrior.threshold G w)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the $G$-test's probability of wrongly accepting the unequal input equal to $O/M$, with the threshold given by",
+      "id": "false-acceptance-ratio",
+      "lean_fragment": "    Matrix.trace (GTestThresholdPrior.equalEffect G * GTestThresholdPrior.unequalState w U) =\n      (GTestThresholdPrior.orbitCount G w : ℂ) / (GTestThresholdPrior.wordCount w : ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-00d286cb8aa4f1251aadd48baf6c53b2c5a4a642",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the orbit-count formula for the conditional false-acceptance trace and the exact two-test comparison, including equality at the threshold. It uses a pointwise unitary and equal-state vector with the same tested probabilities as the Haar model.",
+      "credit": "Harry Buhrman, Dmitry Grinko, Philip Verduyn Lunel and Jordi Weggemans pose the question in §6 and give the full symmetric-group threshold in Theorem 5 and the general subgroup performance in equations (63)–(65). The explicit orbit-count settlement is recorded in the pinned TrureTuring GTestThresholdPrior.result.",
+      "motivation": "Section 6 of arXiv:2405.09626v2 asks for the prior below which the always-unequal decision outperforms the subgroup G-test. The orbit count supplies an explicit threshold for a fixed word type.",
+      "statement": "For every subgroup $G\\le S_n$ and every partition $\\mu$ allowed in the unequal case, let $W_\\mu$ be the set of length-$n$ words with $\\mu_i$ occurrences of letter $i$. Write $M=|W_\\mu|=n!/\\prod_i\\mu_i!$ and let $O$ be the number of orbits of $G$ on $W_\\mu$ under permutation of positions.\n\nDetermine the prior threshold for comparing the $G$-test with the trivial test that always declares the states unequal. Is the $G$-test's probability of wrongly accepting the unequal input equal to $O/M$, with the threshold given by\n$$\np^*(G,\\mu)=\\frac{O}{M+O}\\,?\n$$\nThe claim is that the trivial test has higher average success probability for $p<p^*(G,\\mu)$, the two tests tie at $p=p^*(G,\\mu)$, and the $G$-test has higher average success probability for $p>p^*(G,\\mu)$.",
+      "title": "The threshold prior of the G-test for quantum state identity"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化了条件假接受概率的轨道计数式、两种检验的严格比较和阈值处的平局。对每个共同酉变换和相同输入单位向量逐点表述，所得测量概率与论文的 Haar 平均一致。",
+      "credit": "Harry Buhrman、Dmitry Grinko、Philip Verduyn Lunel 和 Jordi Weggemans 在第 6 节提出问题，在定理 5 给出全对称群阈值，在式 (63)–(65) 给出一般子群的性能。显式轨道计数解答见固定提交中的 TrureTuring 声明 GTestThresholdPrior.result。",
+      "motivation": "论文第 6 节询问先验概率低至何值时，总判为不相同的平凡检验胜过子群 G 检验。轨道数给出每种词型的显式阈值。",
+      "statement": "任取子群 $G\\le S_n$ 和不相同情形允许的分拆 $\\mu$。设 $W_\\mu$ 为所有长度为 $n$ 且字母 $i$ 恰好出现 $\\mu_i$ 次的词组成的集合，记 $M=|W_\\mu|=n!/\\prod_i\\mu_i!$，并记 $O$ 为 $G$ 通过置换位置作用于 $W_\\mu$ 的轨道数。\n\n求 $G$ 检验与总是判为「不相同」的平凡检验相比的先验阈值。$G$ 检验将不相同输入误判为相同的概率是否为 $O/M$，且阈值为\n$$\np^*(G,\\mu)=\\frac{O}{M+O}\\,?\n$$\n具体而言，当 $p<p^*(G,\\mu)$ 时，平凡检验的平均成功概率较高。当 $p=p^*(G,\\mu)$ 时，两者持平。当 $p>p^*(G,\\mu)$ 时，$G$ 检验的平均成功概率较高。",
+      "title": "量子态同一性问题中 G 检验的先验阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235627-99CF-GTestThresholdPrior",
+  "review_scope": {
+    "boundary_cases": "The closed prior interval includes zero and one. At the threshold there is a tie. The trivial and full symmetric subgroups give thresholds one half and 1/(M+1), respectively. Sizes below two have no word satisfying the distinct-letter promise.",
+    "correspondence": {
+      "conclusion": "The complex false-acceptance trace is O/M and the real threshold is O/(M+O). The two biconditionals encode strict G-test advantage and exact tie. Their remaining branch gives strict trivial-test advantage by trichotomy.",
+      "correspondence": "The full symmetric group is used for randomizing positions in equation (12), while the chosen subgroup defines the effect in equation (62). Commutation with the common tensor power and perfect equal-case completeness identify the pointwise tested traces with those of the Haar averages.",
+      "definitions": "The full position orbit is the promised word type and the subgroup orbit quotient counts its G-orbits. The permutation matrices implement the inverse-position action, their subgroup average is the equal effect, and the full-position average defines the unequal input at fixed U.",
+      "hypotheses": "The target allows all subgroups of the position symmetric group, all words with two distinct letters, every common unitary, every unit equal-case vector and every real prior in [0,1]. The sorted word multiplicities recover the partition of Definition 1.",
+      "reviewer": "site-review-mCkvES3ui2KfNKYzlRKeh74rTOzKkEfEepA9PxbkoJs",
+      "scope": "The proposition compares the subgroup G-test and the always-unequal test for the uniformly permuted input model. Theorem 5 and Corollary 1 supply the full symmetric-group special case. Equations (63)–(65) give the general performance and implicit threshold, and TrureTuring gives the explicit orbit formula.",
+      "source_statement": "The frozen manuscript registers the threshold question in §6, p. 20 of arXiv:2405.09626v2, in the second paragraph. The claimed answer uses the orbit form of the unequal false-acceptance trace."
+    },
+    "dependencies": "The frozen Target imports Mathlib for finite group actions, complex matrices and affine interpolation. The proof candidate references TrureTuring GTestThresholdPrior.result at b253d330cf4d798996da941c53ba792e34f46e40. The submission environment and the proof are checked by the server and repository CI.",
+    "domains": "The sizes n and d are natural numbers, letters and positions are finite types, states use complex vectors and matrices, and the prior and threshold are real. Every allowed sorted type has a reference word.",
+    "nonvacuity": "Take n = d = 2, w = (0,1), G = S₂, the identity unitary and the first basis vector. This instance has M = 2 and O = 1, with a permitted tie prior of one third.",
+    "preparer": "site-publication-00d286cb8aa4f1251aadd48baf6c53b2c5a4a642",
+    "reviewer": "site-review-mCkvES3ui2KfNKYzlRKeh74rTOzKkEfEepA9PxbkoJs",
+    "source_sha256": "eb558d60ce9e01984bdb07f3b6c831f14e9d8a7862f64fab1e638222198bf153",
+    "target_digest": "a4e9bc5a54ef5372fd41e54502a20e43abd0973dbb86a813f4f9c2872517e4b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Harry Buhrman",
+      "Dmitry Grinko",
+      "Philip Verduyn Lunel",
+      "Jordi Weggemans"
+    ],
+    "locator": "arXiv:2405.09626v2, §6 (Discussion and open problems), p. 20, second paragraph, beginning “The G-test we propose” and asking for the threshold prior below which the trivial test outperforms the G-test.",
+    "path": "README.md",
+    "prior_credit": "Buhrman, Grinko, Verduyn Lunel and Weggemans give the full symmetric-group threshold in Theorem 5. For arbitrary subgroups, §4.2 equations (63)–(65) give perfect completeness and a representation-theoretic formula for the false acceptance probability, which implicitly determines the threshold. The cited TrureTuring declaration gives the explicit orbit-count formula and the exact comparison for all priors.",
+    "revision": "00d286cb8aa4f1251aadd48baf6c53b2c5a4a642",
+    "sha256": "eb558d60ce9e01984bdb07f3b6c831f14e9d8a7862f64fab1e638222198bf153"
+  },
+  "source_digest": "eb558d60ce9e01984bdb07f3b6c831f14e9d8a7862f64fab1e638222198bf153",
+  "sources": {
+    "README.md": {
+      "sha256": "eb558d60ce9e01984bdb07f3b6c831f14e9d8a7862f64fab1e638222198bf153"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\nnoncomputable local instance GTestThresholdPrior.propDecidable (p : Prop) : Decidable p :=\n  Classical.propDecidable p\n\nabbrev GTestThresholdPrior.Word (n d : ℕ) := Fin n → Fin d\n\nabbrev GTestThresholdPrior.Operator (n d : ℕ) :=\n  Matrix (GTestThresholdPrior.Word n d) (GTestThresholdPrior.Word n d) ℂ\n\nprivate local instance GTestThresholdPrior.wordAction (n d : ℕ) :\n    MulAction (Equiv.Perm (Fin n)) (GTestThresholdPrior.Word n d) :=\n  arrowAction\n\n/-- All rearrangements of the reference word, with the subgroup action by position. -/\nabbrev GTestThresholdPrior.WordOrbit {n d : ℕ} (w : GTestThresholdPrior.Word n d) :=\n  ↥(MulAction.orbit (Equiv.Perm (Fin n)) w)\n\nnoncomputable def GTestThresholdPrior.wordCount {n d : ℕ}\n    (w : GTestThresholdPrior.Word n d) : ℕ :=\n  Fintype.card (GTestThresholdPrior.WordOrbit w)\n\nnoncomputable def GTestThresholdPrior.orbitCount {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) (w : GTestThresholdPrior.Word n d) : ℕ :=\n  Fintype.card (MulAction.orbitRel.Quotient G (GTestThresholdPrior.WordOrbit w))\n\nnoncomputable def GTestThresholdPrior.permutationMatrix {n d : ℕ} :\n    Equiv.Perm (Fin n) →* GTestThresholdPrior.Operator n d :=\n  (Matrix.permMatrixHom (n := GTestThresholdPrior.Word n d) (R := ℂ)).comp\n    (MulAction.toPermHom (Equiv.Perm (Fin n)) (GTestThresholdPrior.Word n d))\n\nnoncomputable def GTestThresholdPrior.wordKet {n d : ℕ}\n    (w : GTestThresholdPrior.Word n d) : GTestThresholdPrior.Word n d → ℂ :=\n  Pi.single w 1\n\nnoncomputable def GTestThresholdPrior.tensorPower {d : ℕ} (n : ℕ)\n    (A : Matrix (Fin d) (Fin d) ℂ) : GTestThresholdPrior.Operator n d :=\n  fun x y => ∏ j : Fin n, A (x j) (y j)\n\nnoncomputable def GTestThresholdPrior.repeatedKet {d : ℕ} (n : ℕ)\n    (φ : Fin d → ℂ) : GTestThresholdPrior.Word n d → ℂ :=\n  fun x => ∏ j : Fin n, φ (x j)\n\nnoncomputable def GTestThresholdPrior.equalState {d : ℕ} (n : ℕ)\n    (φ : Fin d → ℂ) : GTestThresholdPrior.Operator n d :=\n  Matrix.vecMulVec (GTestThresholdPrior.repeatedKet n φ)\n    (star (GTestThresholdPrior.repeatedKet n φ))\n\n/-- The G-test's equal outcome effect, given by equation (62). -/\nnoncomputable def GTestThresholdPrior.equalEffect {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) : GTestThresholdPrior.Operator n d :=\n  Finset.expect Finset.univ\n    (fun g : G => GTestThresholdPrior.permutationMatrix (d := d) (g : Equiv.Perm (Fin n)))\n\n/-- The position average of the unequal input at a fixed common unitary. -/\nnoncomputable def GTestThresholdPrior.unequalState {n d : ℕ}\n    (w : GTestThresholdPrior.Word n d) (U : Matrix.unitaryGroup (Fin d) ℂ) :\n    GTestThresholdPrior.Operator n d :=\n  let T := GTestThresholdPrior.tensorPower n (U : Matrix (Fin d) (Fin d) ℂ)\n  let ket := GTestThresholdPrior.wordKet w\n  Finset.expect Finset.univ (fun π : Equiv.Perm (Fin n) =>\n    GTestThresholdPrior.permutationMatrix (d := d) π *\n      (T * Matrix.vecMulVec ket (star ket) * T.conjTranspose) *\n      GTestThresholdPrior.permutationMatrix (d := d) (π⁻¹))\n\nnoncomputable def GTestThresholdPrior.completeness {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) (φ : Fin d → ℂ) : ℝ :=\n  RCLike.re (Matrix.trace (GTestThresholdPrior.equalEffect G * GTestThresholdPrior.equalState n φ))\n\nnoncomputable def GTestThresholdPrior.soundnessError {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) (w : GTestThresholdPrior.Word n d)\n    (U : Matrix.unitaryGroup (Fin d) ℂ) : ℝ :=\n  RCLike.re (Matrix.trace (GTestThresholdPrior.equalEffect G * GTestThresholdPrior.unequalState w U))\n\nnoncomputable def GTestThresholdPrior.success {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) (w : GTestThresholdPrior.Word n d)\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (φ : Fin d → ℂ) (p : ℝ) : ℝ :=\n  AffineMap.lineMap (1 - GTestThresholdPrior.soundnessError G w U)\n    (GTestThresholdPrior.completeness G φ) p\n\nnoncomputable def GTestThresholdPrior.threshold {n d : ℕ}\n    (G : Subgroup (Equiv.Perm (Fin n))) (w : GTestThresholdPrior.Word n d) : ℝ :=\n  let O : ℝ := GTestThresholdPrior.orbitCount G w\n  O / ((GTestThresholdPrior.wordCount w : ℝ) + O)\n\n/-- The orbit-count threshold comparison and the G-test's false acceptance probability. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n d : ℕ) (G : Subgroup (Equiv.Perm (Fin n))) (w : GTestThresholdPrior.Word n d)\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (φ : Fin d → ℂ) (p : ℝ),\n    (∃ i j : Fin n, w i ≠ w j) →\n    star φ ⬝ᵥ φ = (1 : ℂ) →\n    p ∈ Set.Icc (0 : ℝ) 1 →\n    (((GTestThresholdPrior.success G w U φ p > 1 - p) ↔\n        p > GTestThresholdPrior.threshold G w) ∧\n      ((GTestThresholdPrior.success G w U φ p = 1 - p) ↔\n        p = GTestThresholdPrior.threshold G w)) ∧\n    Matrix.trace (GTestThresholdPrior.equalEffect G * GTestThresholdPrior.unequalState w U) =\n      (GTestThresholdPrior.orbitCount G w : ℂ) / (GTestThresholdPrior.wordCount w : ℂ)\n",
+    "state": "preparing",
+    "target_digest": "a4e9bc5a54ef5372fd41e54502a20e43abd0973dbb86a813f4f9c2872517e4b7"
+  },
+  "target_id": "proposition"
+}
