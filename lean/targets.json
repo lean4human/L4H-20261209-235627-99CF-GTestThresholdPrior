@@ -24,6 +24,30 @@
           "value": "该阈值只依赖于给定词型的词数和子群轨道数，刻画了子群置换测量能提高平均成功概率的先验范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The closed prior interval includes zero and one. At the threshold there is a tie. The trivial and full symmetric subgroups give thresholds one half and 1/(M+1), respectively. Sizes below two have no word satisfying the distinct-letter promise.",
+        "correspondence": {
+          "conclusion": "The complex false-acceptance trace is O/M and the real threshold is O/(M+O). The two biconditionals encode strict G-test advantage and exact tie. Their remaining branch gives strict trivial-test advantage by trichotomy.",
+          "correspondence": "The full symmetric group is used for randomizing positions in equation (12), while the chosen subgroup defines the effect in equation (62). Commutation with the common tensor power and perfect equal-case completeness identify the pointwise tested traces with those of the Haar averages.",
+          "definitions": "The full position orbit is the promised word type and the subgroup orbit quotient counts its G-orbits. The permutation matrices implement the inverse-position action, their subgroup average is the equal effect, and the full-position average defines the unequal input at fixed U.",
+          "hypotheses": "The target allows all subgroups of the position symmetric group, all words with two distinct letters, every common unitary, every unit equal-case vector and every real prior in [0,1]. The sorted word multiplicities recover the partition of Definition 1.",
+          "reviewer": "site-review-mCkvES3ui2KfNKYzlRKeh74rTOzKkEfEepA9PxbkoJs",
+          "scope": "The proposition compares the subgroup G-test and the always-unequal test for the uniformly permuted input model. Theorem 5 and Corollary 1 supply the full symmetric-group special case. Equations (63)–(65) give the general performance and implicit threshold, and TrureTuring gives the explicit orbit formula.",
+          "source_statement": "The frozen manuscript registers the threshold question in §6, p. 20 of arXiv:2405.09626v2, in the second paragraph. The claimed answer uses the orbit form of the unequal false-acceptance trace."
+        },
+        "dependencies": "The frozen Target imports Mathlib for finite group actions, complex matrices and affine interpolation. The proof candidate references TrureTuring GTestThresholdPrior.result at b253d330cf4d798996da941c53ba792e34f46e40. The submission environment and the proof are checked by the server and repository CI.",
+        "domains": "The sizes n and d are natural numbers, letters and positions are finite types, states use complex vectors and matrices, and the prior and threshold are real. Every allowed sorted type has a reference word.",
+        "evidence": {
+          "audit_sha256": "0a5e27149713ff8f338d6a7b2d332294e0a669ffb64bda085e6c9285dd42d102",
+          "owner_pull_request": 1,
+          "proposal_sha256": "464809ca37e7e8ec32d45f664341a53d3e5ebe5e4c42d92ece76eef57a90f548"
+        },
+        "nonvacuity": "Take n = d = 2, w = (0,1), G = S₂, the identity unitary and the first basis vector. This instance has M = 2 and O = 1, with a permitted tie prior of one third.",
+        "preparer": "site-publication-00d286cb8aa4f1251aadd48baf6c53b2c5a4a642",
+        "reviewer": "site-review-mCkvES3ui2KfNKYzlRKeh74rTOzKkEfEepA9PxbkoJs",
+        "source_sha256": "eb558d60ce9e01984bdb07f3b6c831f14e9d8a7862f64fab1e638222198bf153",
+        "target_digest": "a4e9bc5a54ef5372fd41e54502a20e43abd0973dbb86a813f4f9c2872517e4b7"
+      },
       "source": {
         "authors": [
           "Harry Buhrman",
@@ -37,7 +61,7 @@
         "revision": "00d286cb8aa4f1251aadd48baf6c53b2c5a4a642",
         "sha256": "eb558d60ce9e01984bdb07f3b6c831f14e9d8a7862f64fab1e638222198bf153"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a4e9bc5a54ef5372fd41e54502a20e43abd0973dbb86a813f4f9c2872517e4b7"
     }
   }
