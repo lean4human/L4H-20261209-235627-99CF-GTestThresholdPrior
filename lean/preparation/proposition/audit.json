@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero multiplicities are allowed. For n or d below two, the distinct-letter hypothesis has no witness, as in Definition 1.",
+      "clause": "word-type-and-group",
+      "conclusion": "Each admissible partition is represented, and relabeling basis letters to order the multiplicities preserves the position action and the counts.",
+      "definitions": "A word is a function from Fin n to Fin d, and the G action on positions comes from the full symmetric group through arrowAction.",
+      "dependencies": "The word model uses Mathlib finite functions, permutations and their action. A relabeling can also be absorbed by the common unitary.",
+      "hypotheses": "The distinct-letter condition on w corresponds to at least two nonzero multiplicities, which is equivalent to μ₂ > 0 in the sorted partition.",
+      "nonvacuity": "For n = d = 2, the word taking the values 0 and 1, the identity unitary and the first basis vector satisfy the input hypotheses for every permitted prior.",
+      "quantifiers": "The target quantifies over natural n and d, every subgroup of the position permutation group and every admissible representative word, as well as each U, φ and p.",
+      "scope_and_credit": "The model follows Definition 1, §2, of Buhrman, Grinko, Verduyn Lunel and Weggemans, with the arbitrary subgroup from §4.2 and §6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero multiplicity contributes 0! = 1. The identity subgroup has O = M, and the full symmetric group has O = 1.",
+      "clause": "word-and-orbit-counts",
+      "conclusion": "The two finite cardinalities denote M and O. The ordinary multinomial form of M follows from the stabilizer size of the representative.",
+      "definitions": "The full symmetric group orbit consists of the words with the prescribed multiplicities. The fibers of the rearrangement map have size equal to the product of the multiplicity factorials. The G-orbit quotient counts the desired orbits.",
+      "dependencies": "The Lean cardinalities use Mathlib Fintype.card and MulAction.orbitRel.Quotient. The multinomial spelling is the finite counting interpretation of M.",
+      "hypotheses": "The subgroup acts on the word orbit because any permutation of positions preserves multiplicities. The representative lies in its own orbit.",
+      "nonvacuity": "The representative witnesses a nonempty word orbit and its class witnesses a nonempty quotient. Consequently 1 ≤ O ≤ M.",
+      "quantifiers": "Word and orbit counts are defined for each representative word, and the second count is defined for every subgroup G of the position permutations.",
+      "scope_and_credit": "The paper uses the same multinomial count in Lemma 1 and equation (65). The orbit-count reformulation is credited to the pinned TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 0 the equal branch receives zero weight. At p = 1 it receives full weight. The same normalization applies at both endpoints.",
+      "clause": "equal-input-and-prior",
+      "conclusion": "The equal-case conditional success is the trace of the equal effect against the repeated state, with its real part used for the real success probability.",
+      "definitions": "The product of the local components gives the amplitudes of the repeated ket. The matrix formed from that ket and its complex conjugate is its density operator.",
+      "dependencies": "Repeated components, the vector outer product and the trace are Mathlib constructions. Equation (63) gives perfect completeness.",
+      "hypotheses": "The dot product of star φ with φ is one, expressing unit norm. The closed interval for p includes its two endpoints.",
+      "nonvacuity": "In any admissible dimension the first basis vector is a unit vector. In particular it supplies an equal input for the two-letter instance.",
+      "quantifiers": "The model ranges over all real priors p and all local complex vectors φ, with the corresponding target bounds and unit constraint on lines 93–94.",
+      "scope_and_credit": "The equal input and its prior are from Definition 1. Equation (13) gives its Haar-averaged version and equation (63) supplies the tested completeness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p = 1 the unequal branch has zero Bayesian weight, while its conditional false-acceptance trace is still stated. Repeated letters are allowed.",
+      "clause": "unequal-input",
+      "conclusion": "The resulting positive trace-one matrix represents the position-averaged unequal input for the fixed unitary, with prior weight 1 − p in the success function.",
+      "definitions": "The single-coordinate basis ket for w is conjugated by the common tensor power of U, then conjugated by each permutation matrix and its inverse.",
+      "dependencies": "The tensor-power entries are a product over positions and Finset.expect over all permutations is uniform. These are Mathlib matrix and finite-group constructions.",
+      "hypotheses": "The distinct-letter premise makes the states unequal within the orthogonal-or-identical promise. The word uses letters of the same local dimension as the unitary.",
+      "nonvacuity": "For n = d = 2, w = (0, 1) and U equal to the identity, the average mixes the two ordered unequal words with equal weights.",
+      "quantifiers": "For every reference word of the promised type the target allows every common unitary U. The internal uniform average runs over the full position permutation group.",
+      "scope_and_credit": "Definition 1 and equations (11)–(12) give this input model. The frozen Lean target spells out the position average for each fixed unitary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the identity subgroup the equality effect is the identity operator. For the full symmetric group it is the symmetric-space projector.",
+      "clause": "position-action-and-effects",
+      "conclusion": "The two effects are Π_G and its complement. On a normalized unequal state the trace of the complementary effect is one minus the false-acceptance trace, as used in success.",
+      "definitions": "The action sends a word x to the word with value x(π⁻¹(j)) at position j. The corresponding permutation matrices are averaged over G to give Π_G.",
+      "dependencies": "Mathlib arrowAction and Matrix.permMatrixHom model the inverse-position action. The fixed upstream word_smul_apply and psi_apply identify the action and matrix entries.",
+      "hypotheses": "A subgroup contains the identity and is finite. Its uniform average therefore has a nonzero denominator and yields the invariant-space projector.",
+      "nonvacuity": "At n = d = 2 and G = S₂ the equality effect averages the identity and the position swap, giving the usual swap test.",
+      "quantifiers": "The equality effect averages every element of the chosen subgroup. The position permutation operator is defined for each permutation of the full symmetric group.",
+      "scope_and_credit": "The inverse-position convention comes from equation (10) and the two effects from equations (61)–(62) of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The correspondence holds at U equal to the identity and for all allowed word types. The prior endpoints do not affect the conditional traces.",
+      "clause": "haar-correspondence",
+      "conclusion": "Unitary conjugation drops out of the unequal trace. The equal trace is always one. Thus the conditional probabilities coincide with those for the Haar-averaged states.",
+      "definitions": "Completeness uses the repeated equal ket and false acceptance uses the position-averaged unequal state. Trace linearity expresses each Haar-averaged probability as the average of its pointwise traces.",
+      "dependencies": "The fixed upstream psi_comm_tensor, twirl_trace_average and completeness_trace give the relevant pointwise correspondence. The frozen target itself uses only Mathlib.",
+      "hypotheses": "The common tensor power of U commutes with position permutations and with their subgroup average. The repeated equal ket is invariant under position permutations and has norm one.",
+      "nonvacuity": "A basis vector φ and the identity unitary give ordinary input states of the stipulated kind. The matching trace is then available for the Haar average as well.",
+      "quantifiers": "The target ranges over each common unitary U and each unit vector φ, so both pointwise tested traces can be compared with their Haar averages.",
+      "scope_and_credit": "Equations (11)–(13), the invariance argument immediately before equation (28), and equations (63)–(64) identify the paper model and tested probabilities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 0 the G-test score is soundness and the comparator scores one. At p = 1 the G-test score is completeness and the comparator scores zero.",
+      "clause": "bayesian-success",
+      "conclusion": "The resulting G-test success is p P_c + (1 − p) P_s, while the trivial test is correct exactly on the unequal branch and succeeds with probability 1 − p.",
+      "definitions": "AffineMap.lineMap interpolates from unequal-case correctness 1 − soundnessError to equal-case completeness. The comparator is the constant decision that always returns unequal.",
+      "dependencies": "AffineMap.lineMap and real arithmetic express the average. The real traces for the two conditional probabilities are given directly by Mathlib matrix operations.",
+      "hypotheses": "The two conditional inputs are normalized. Hence soundness is the complement of false acceptance and the branch weights p and 1 − p form a probability distribution.",
+      "nonvacuity": "For the swap test with the two distinct letters, the scores at p = 1/3 are both 2/3, so the interpolation is an actual probability comparison.",
+      "quantifiers": "For each admissible input the target compares real success probabilities at every prior in the closed interval from zero to one.",
+      "scope_and_credit": "Definition 1 and equations (14) and (50) specify conditional correctness and prior weighting. The trivial decision is the zero equality effect in equation (41).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When G is the full symmetric group the formula gives 1/(M+1), and when G is the identity subgroup it gives one half.",
+      "clause": "threshold-value",
+      "conclusion": "The displayed threshold O/(M+O) is the exact scalar used in the two comparisons of wishpool_target_prop.",
+      "definitions": "The two natural cardinalities are mapped into the reals in the threshold function, which divides O by M + O.",
+      "dependencies": "The threshold is defined from finite cardinalities and real division in Mathlib. The pinned result uses those same cardinalities and division.",
+      "hypotheses": "The full position orbit and its quotient are nonempty, so M and O are positive. In particular M + O is nonzero.",
+      "nonvacuity": "For n = d = 2, G = S₂ and w = (0, 1), the two words form one orbit, giving M = 2, O = 1 and a threshold of one third.",
+      "quantifiers": "The threshold is defined for every admissible type and every subgroup. It is determined before the prior p is chosen and depends only on M and O.",
+      "scope_and_credit": "Section 6, p. 20, explicitly asks for the threshold. Equations (63)–(65) imply a threshold in representation-theoretic terms. The explicit orbit-count expression belongs to the pinned solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints p = 0 and p = 1 lie strictly on opposite sides of p* because 1 ≤ O ≤ M. The threshold itself is inside the allowed prior interval.",
+      "clause": "strict-comparison-and-tie",
+      "conclusion": "The strict-win biconditional gives the branch p > p*. The equality biconditional gives the tie. Real trichotomy with both biconditionals gives a strict win for the trivial test exactly when p < p*.",
+      "definitions": "The comparison uses the G-test success and the always-unequal score 1 − p, against the real orbit-count threshold.",
+      "dependencies": "Real trichotomy accounts for the third comparison from the two encoded biconditionals. The pinned upstream linear_compare and result have the same directions.",
+      "hypotheses": "The prior and state assumptions precede both biconditionals, with no extra group restriction beyond being a subgroup of S_n.",
+      "nonvacuity": "The swap-test instance with n = d = 2 realizes each of the three outcomes at p = 0, p = 1/3 and p = 1.",
+      "quantifiers": "Both biconditionals hold for every subgroup, admissible word, unitary, normalized equal vector and p in the closed prior interval.",
+      "scope_and_credit": "The §6 question asks where the trivial test wins. Theorem 5 and Corollary 1 give the full symmetric-group case, while the frozen target compares the two named tests for arbitrary G.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint priors still include the trace equation. The identity subgroup has false acceptance one, and the full symmetric group gives 1/M.",
+      "clause": "false-acceptance-ratio",
+      "conclusion": "The trace is O/M. Its real part is the same ratio, and conditional success on the unequal input is one minus that ratio.",
+      "definitions": "The trace is the conditional probability that the equality effect clicks on the unequal state. Lean states the equality in ℂ with a real-valued ratio of natural cardinalities.",
+      "dependencies": "The frozen trace and both casts use Mathlib. The pinned upstream trace_eq_orbit_ratio and result supply the same complex trace equality.",
+      "hypotheses": "The unequal word orbit contains its representative. Its cardinality M is positive, so division by M and its real-part interpretation are legitimate.",
+      "nonvacuity": "In the two-letter swap example M = 2 and O = 1, so the conditional trace equals one half even at an endpoint prior.",
+      "quantifiers": "The trace identity holds for each admissible word and each common unitary under the target's shared hypotheses, with no dependence on the chosen prior or equal-state vector.",
+      "scope_and_credit": "The paper gives the false-acceptance trace in equation (64) and its complement in equation (65). The explicit ratio of orbit count to word count is the pinned result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "464809ca37e7e8ec32d45f664341a53d3e5ebe5e4c42d92ece76eef57a90f548",
+  "repository": "lean4human/L4H-20261209-235627-99CF-GTestThresholdPrior",
+  "reviewer_operation": "site-review-mCkvES3ui2KfNKYzlRKeh74rTOzKkEfEepA9PxbkoJs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the frozen mathematical statement and assumptions against arXiv:2405.09626v2, Definition 1, equations (10)–(15), the invariance discussion, Theorem 5 and Corollary 1, equations (61)–(65), and the second paragraph of §6. The audited clauses cover the word type, both counts, both state branches, position averaging, the measurement effects, the Haar correspondence, Bayesian weighting, the threshold, each comparison direction and the conditional trace. The neighboring questions in §6 have their own coordinates. Credits distinguish the paper’s question and performance formula from the pinned orbit-count solution.",
+  "source_digest": "eb558d60ce9e01984bdb07f3b6c831f14e9d8a7862f64fab1e638222198bf153",
+  "target_id": "proposition"
+}
